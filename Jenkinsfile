@@ -6,8 +6,6 @@ pipeline {
         stage('Install Dependencies') {
             steps {
                 sh '''
-                    apt-get update
-                    apt-get install -y python3.13-venv
                     python3 -m venv venv
                     ./venv/bin/pip install flask pytest
                 '''
