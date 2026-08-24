@@ -1,12 +1,11 @@
 pipeline {
     agent any
 
-    stages {
-        stage('Install Dependencies') {
-            steps {
-                sh 'pip3 install flask pytest'
-            }
-        }
+    stage('Install Dependencies') {
+    steps {
+        sh 'pip3 install --break-system-packages flask pytest'
+    }
+}
 
         stage('Run Tests') {
             steps {
