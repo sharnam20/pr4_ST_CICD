@@ -1,15 +1,18 @@
 pipeline {
     agent any
 
-    stage('Install Dependencies') {
-    steps {
-        sh 'pip3 install --break-system-packages flask pytest'
-    }
-}
+    stages {
+
+        stage('Install Dependencies') {
+            steps {
+                sh 'python3 -m venv venv'
+                sh './venv/bin/pip install flask pytest'
+            }
+        }
 
         stage('Run Tests') {
             steps {
-                sh 'pytest test_app.py'
+                sh './venv/bin/pytest test_app.py'
             }
         }
 
